@@ -24,7 +24,7 @@ jobs:
       - name: Scan source dependencies for vulnerabilities
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.72.0
+          version: v0.77.0
           scan-type: fs
           scan-ref: .
           skip-dirs: node_modules,build,.gradle,androidApp/build
@@ -59,7 +59,7 @@ jobs:
       - name: Generate CycloneDX SBOM
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          version: v0.72.0
+          version: v0.77.0
           image-ref: runtime-image:ci
           format: cyclonedx
           output: sbom.cdx.json
@@ -78,7 +78,7 @@ jobs:
           set -Eeuo pipefail
           docker run --rm \
             -v /var/run/docker.sock:/var/run/docker.sock \
-            aquasec/trivy:0.72.0@sha256:cffe3f5161a47a6823fbd23d985795b3ed72a4c806da4c4df16266c02accdd6f \
+            aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
             image --quiet --scanners vuln --severity HIGH,CRITICAL \
             --format json runtime-image:ci > trivy.json
           critical=$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "CRITICAL")] | length' trivy.json)
